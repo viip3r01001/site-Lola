@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz : Connais-tu Lola ?</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #1c1c1c, #4b0082);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+        color: #ff69b4;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .quiz-container {
+        background: rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 15px;
+        max-width: 500px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .question {
+        font-size: 1.2em;
+        margin-bottom: 15px;
+    }
+
+    button {
+        display: block;
+        padding: 10px 20px;
+        margin: 10px auto;
+        background-color: #ff69b4;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s, background-color 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background-color: #ff1493;
+    }
+
+    #result {
+        margin-top: 15px;
+        font-size: 1.2em;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h1>Quiz : Connais-tu Lola ?</h1>
+
+<div class="quiz-container" id="quiz-container">
+    <!-- Question et boutons vont apparaître ici via JS -->
+</div>
+
+<div id="final-score"></div>
+
+<script>
+// ==== Questions du quiz ====
+const quiz = [
+    {
+        question: "Quel est le prénom de l’amie dont parle cette page ?",
+        options: ["Alice", "Lola", "Sophie"],
+        answer: 1
+    },
+    {
+        question: "Quelle est sa taille ?",
+        options: ["1m50", "1m52", "1m55"],
+        answer: 1
+    },
+    {
+        question: "Où habite Lola ?",
+        options: ["Braine-le-Château", "Bruxelles", "Namur"],
+        answer: 0
+    },
+    {
+        question: "Quel est son animal préféré ?",
+        options: ["Chien", "Chat", "Lapin"],
+        answer: 0
+    },
+    {
+        question: "Quelle couleur adore-t-elle ?",
+        options: ["Bleu", "Violet", "Rouge"],
+        answer: 2
+    },
+    {
+        question: "Quel est son parfum de glace préférer ?",
+        options: ["Fraise", "Framboise", "Myrtille"],
+        answer: 2
+    },
+    {
+        question: "Quel est sa saison préférer?",
+        options: ["Hiver", "Automne", "Été", "Primtemps"],
+        answer: 0
+    },
+    {
+        question: "Quel est le body count de Lola?",
+        options: ["0", "1", "3"],
+        answer: 0
+    },
+    {
+        question: "Quel sont ses deux MEUILLEURS copine ?",
+        options: ["Laora-Alicia", "Amandine-Amel", "Laila-Liz"],
+        answer: 2
+    },
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const quizContainer = document.getElementById("quiz-container");
+const finalScore = document.getElementById("final-score");
+
+// ==== Fonction pour afficher une question ====
+function showQuestion() {
+    const q = quiz[currentQuestion];
+    let html = `<div class="question">${q.question}</div>`;
+    q.options.forEach((option, index) => {
+        html += `<button onclick="checkAnswer(${index})">${option}</button>`;
+    });
+    quizContainer.innerHTML = html;
+}
+
+// ==== Fonction pour vérifier la réponse ====
+function checkAnswer(selected) {
+    if(selected === quiz[currentQuestion].answer) {
+        score++;
+    }
+    currentQuestion++;
+    if(currentQuestion < quiz.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+
+// ==== Afficher le score final ====
+function showResult() {
+    quizContainer.style.display = "none";
+    let message = "";
+    if(score === quiz.length) {
+        message = "🎉 Parfait ! Tu connais Lola sur le bout des doigts !";
+    } else if(score >= quiz.length / 2) {
+        message = "👍 Pas mal ! Tu connais bien Lola !";
+    } else {
+        message = "😅 Oups ! Tu devrais mieux connaître Lola !";
+    }
+    finalScore.innerHTML = `<h2>Score : ${score} / ${quiz.length}</h2><p>${message}</p>`;
+}
+
+// ==== Démarrer le quiz ====
+showQuestion();
+</script>
+
+</body>
+</html>
