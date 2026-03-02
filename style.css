@@ -1,0 +1,137 @@
+/* ==============================
+   1️⃣ Styles globaux
+   ============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* facilite la gestion des tailles */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* police moderne et lisible */
+    background: linear-gradient(135deg, #1c1c1c, #4b0082); /* fond dégradé violet sombre */
+    color: #fff;           /* texte blanc par défaut */
+    display: flex;          /* flexbox pour centrer le contenu */
+    flex-direction: column; /* les éléments sont empilés verticalement */
+    align-items: center;    /* centre horizontalement */
+    min-height: 100vh;      /* prend toute la hauteur de l'écran */
+    padding: 20px;          /* espace autour du contenu */
+}
+
+/* ==============================
+   2️⃣ Titres
+   ============================== */
+h1 {
+    font-size: 3em; /* titre principal très grand */
+    color: #ff69b4; /* rose vif */
+    text-align: center;
+    margin-bottom: 0.5em;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6); /* ombre pour le relief */
+}
+
+h2 {
+    font-size: 2em; /* sous-titres */
+    color: #00ffff; /* cyan */
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.5em; /* titres secondaires */
+    color: #ffd700;   /* doré */
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+    text-align: center;
+}
+
+/* ==============================
+   3️⃣ Paragraphes
+   ============================== */
+p {
+    font-size: 1.1em;
+    line-height: 1.6em;
+    max-width: 700px; /* limite la largeur du texte */
+    text-align: center;
+    margin-bottom: 1em; /* espace entre les paragraphes */
+}
+
+/* ==============================
+   4️⃣ Lien stylé comme un bouton
+   ============================== */
+a {
+    display: inline-block;       /* permet padding + border-radius */
+    padding: 10px 20px;          /* espace interne */
+    background-color: #ff69b4;   /* couleur rose */
+    color: #fff;                 /* texte blanc */
+    text-decoration: none;       /* supprime le soulignement */
+    border-radius: 10px;         /* bords arrondis */
+    font-weight: bold;
+    transition: all 0.3s ease;   /* animation douce au survol */
+    margin: 10px 0;              /* espace au-dessus et en dessous */
+}
+
+a:hover {
+    background-color: #ff1493;   /* couleur plus foncée au survol */
+    transform: scale(1.05);      /* léger zoom */
+}
+
+/* ==============================
+   5️⃣ Highlight / mark
+   ============================== */
+mark {
+    background-color: #00ffff; /* cyan vif pour mettre en valeur */
+    padding: 0 5px;
+    border-radius: 3px;
+}
+
+/* ==============================
+   6️⃣ Image
+   ============================== */
+img {
+    max-width: 80%;          /* ne dépasse pas 80% de la largeur de l'écran */
+    height: auto;            /* garde les proportions */
+    border-radius: 15px;     /* bords arrondis */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5); /* ombre douce */
+    margin: 20px 0;          /* espace autour de l'image */
+    transition: transform 0.3s ease; /* effet zoom au survol */
+}
+
+img:hover {
+    transform: scale(1.05);  /* zoom léger sur l'image au survol */
+    
+}/* ==============================
+   Encadré quiz
+   ============================== */
+.quiz-invite {
+    background: rgba(255, 255, 255, 0.1); /* fond semi-transparent */
+    padding: 25px;
+    border-radius: 15px;
+    margin: 30px 0;
+    text-align: center;
+    max-width: 600px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.quiz-invite:hover {
+    transform: scale(1.02); /* léger zoom au survol */
+}
+
+/* Bouton stylé */
+.quiz-invite .btn {
+    display: inline-block;
+    padding: 12px 25px;
+    margin-top: 15px;
+    background: linear-gradient(45deg, #ff69b4, #ff1493);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.quiz-invite .btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
